@@ -117,7 +117,10 @@ const Contact = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-theme-primary">
             Get In <span className="text-gradient">Touch</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto mb-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto mb-4"></div>
+          <p className="text-theme-secondary text-lg max-w-2xl mx-auto mb-4">
+            Let's connect and bring your ideas to life
+          </p>
           <p className="text-lg text-theme-secondary">
             I'm always open to discussing new projects, creative ideas, or
             opportunities to be part of your vision.

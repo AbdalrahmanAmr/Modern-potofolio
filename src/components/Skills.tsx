@@ -48,7 +48,10 @@ const Skills = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-theme-primary">
             My <span className="text-gradient">Skills</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto mb-4"></div>
+          <p className="text-theme-secondary text-lg max-w-2xl mx-auto">
+            Mastering cutting-edge technologies to build exceptional solutions
+          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8">

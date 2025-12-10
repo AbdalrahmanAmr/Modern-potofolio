@@ -77,7 +77,10 @@ const About = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-theme-primary">
             <span className="text-gradient">About</span> Me
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto mb-4"></div>
+          <p className="text-theme-secondary text-lg max-w-2xl mx-auto">
+            Discover the journey, passion, and expertise that drive innovation
+          </p>
         </motion.div>
 
         <motion.div

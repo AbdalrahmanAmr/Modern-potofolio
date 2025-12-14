@@ -28,11 +28,24 @@ build/
 *.njsproj
 *.sln
 *.sw?
+*.md
+
 
 # Cursor IDE files
 .cursor/
+.Debug
 
 # Summary files`
+.hero_redesign_summary.md
+.viewing_guide.md
+.geometric_background.md
+.geometric_visualization.md
+.geometric_redesign_summary.md
+.hero_redesign_summary.md
+.viewing_guide.md
+.geometric_background.md
+.geometric_visualization.md
+.geometric_redesign_summary.md
 .hero_redesign_summary.md
 .viewing_guide.md
 .geometric_background.md

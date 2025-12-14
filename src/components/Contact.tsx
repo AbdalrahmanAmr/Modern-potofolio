@@ -7,7 +7,11 @@ import {
   CheckCircleIcon,
 } from "@heroicons/react/24/outline";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import GeometricBackground from "./GeometricBackground";
+
+// Formspree endpoint - Your contact form
+// Manage your form at: https://formspree.io
+const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || "xzznwaeo";
+const FORMSPREE_ENDPOINT = `https://formspree.io/f/${FORMSPREE_FORM_ID}`;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -19,6 +23,7 @@ const Contact = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref as React.RefObject<Element>, {
     once: true,
@@ -36,10 +41,10 @@ const Contact = () => {
       icon: FaLinkedin,
       url: "https://www.linkedin.com/in/abdelrahman-elsmeay",
     },
-    { 
-      name: "Email", 
-      icon: FaEnvelope, 
-      url: "mailto:abdelrahman.elsmeay@gmail.com" 
+    {
+      name: "Email",
+      icon: FaEnvelope,
+      url: "mailto:abdelrahman.elsmeay@gmail.com",
     },
   ];
 
@@ -76,18 +81,44 @@ const Contact = () => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _subject: `Portfolio Contact: ${formData.subject}`,
+        }),
+      });
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+      if (!response.ok) {
+        throw new Error("Failed to send message. Please try again.");
+      }
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      setIsSubmitted(false);
-    }, 3000);
+      setIsSubmitted(true);
+
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setIsSubmitted(false);
+      }, 3000);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Failed to send message. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -104,12 +135,10 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-theme-primary relative overflow-hidden"
+      className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      style={{ background: "transparent" }}
       ref={ref}
     >
-      {/* Geometric Background */}
-      <GeometricBackground variant="particles" intensity="high" color="mixed" />
-
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -117,8 +146,11 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-theme-primary neon-text">
-            Get In <span className="text-gradient">Touch</span>
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-theme-primary tracking-wider">
+            Get In{" "}
+            <span className="bg-gradient-to-r from-purple-500 via-cyan-300 to-purple-500 bg-clip-text text-transparent">
+              Touch
+            </span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-accent-primary to-accent-hover mx-auto mb-4 shadow-lg shadow-accent-primary/50"></div>
           <p className="text-theme-secondary text-lg max-w-2xl mx-auto mb-4">
@@ -134,19 +166,19 @@ const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="bg-theme-secondary rounded-2xl shadow-2xl p-8 md:p-12 border border-theme-primary relative overflow-hidden holographic"
+          className="glass-card-xl glass-card-hover rounded-xl shadow-2xl p-8 md:p-12 relative overflow-hidden"
         >
           {/* Geometric corner decorations */}
-          <div className="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-accent-primary/30 rounded-tl-2xl" />
-          <div className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-cyan-500/30 rounded-tr-2xl" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 border-b-2 border-l-2 border-cyan-500/30 rounded-bl-2xl" />
-          <div className="absolute bottom-0 right-0 w-32 h-32 border-b-2 border-r-2 border-accent-primary/30 rounded-br-2xl" />
+          <div className="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-purple-500/15 dark:border-accent-primary/30 rounded-tl-2xl" />
+          <div className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-cyan-500/15 dark:border-cyan-500/30 rounded-tr-2xl" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 border-b-2 border-l-2 border-cyan-500/15 dark:border-cyan-500/30 rounded-bl-2xl" />
+          <div className="absolute bottom-0 right-0 w-32 h-32 border-b-2 border-r-2 border-purple-500/15 dark:border-accent-primary/30 rounded-br-2xl" />
 
-          {/* Floating geometric shapes */}
+          {/* Floating geometric shapes - Dark mode only */}
           {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-2 h-2 bg-accent-primary rounded-full"
+              className="absolute w-2 h-2 bg-accent-primary rounded-full hidden dark:block"
               style={{
                 top: `${15 + i * 15}%`,
                 left: `${10 + (i % 2) * 80}%`,
@@ -159,7 +191,7 @@ const Contact = () => {
               transition={{
                 duration: 3 + i * 0.5,
                 repeat: Infinity,
-                ease: 'easeInOut',
+                ease: "easeInOut",
                 delay: i * 0.3,
               }}
             />
@@ -168,7 +200,7 @@ const Contact = () => {
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="text-center py-12 relative z-10"
+              className="text-center py-12 relative z-20"
             >
               <motion.div
                 animate={{
@@ -178,7 +210,7 @@ const Contact = () => {
                 transition={{
                   duration: 2,
                   repeat: Infinity,
-                  ease: 'linear',
+                  ease: "linear",
                 }}
               >
                 <CheckCircleIcon className="w-20 h-20 text-accent-primary mx-auto mb-4 drop-shadow-[0_0_15px_rgba(167,139,250,0.8)]" />
@@ -189,15 +221,15 @@ const Contact = () => {
               <p className="text-theme-secondary">
                 Thank you for reaching out. I'll get back to you soon.
               </p>
-              
+
               {/* Success animation particles */}
               {[...Array(12)].map((_, i) => (
                 <motion.div
                   key={i}
                   className="absolute w-2 h-2 bg-accent-primary rounded-full"
                   style={{
-                    left: '50%',
-                    top: '50%',
+                    left: "50%",
+                    top: "50%",
                   }}
                   initial={{ scale: 0, x: 0, y: 0 }}
                   animate={{
@@ -215,7 +247,17 @@ const Contact = () => {
               ))}
             </motion.div>
           ) : (
-            <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
+            <form className="space-y-6 relative z-20" onSubmit={handleSubmit}>
+              {/* Error message display */}
+              {submitError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-center"
+                >
+                  {submitError}
+                </motion.div>
+              )}
               <div className="grid md:grid-cols-2 gap-6">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -236,8 +278,10 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       className={`w-full px-4 py-3 rounded-xl border-2 ${
-                        errors.name ? "border-red-500" : "border-theme-primary"
-                      } bg-theme-tertiary text-theme-primary focus:outline-none focus:border-accent-primary focus:shadow-lg focus:shadow-accent-primary/20 transition-all duration-300`}
+                        errors.name
+                          ? "border-red-500"
+                          : "border-slate-200 dark:border-white/10"
+                      } bg-slate-50 dark:bg-white/5 backdrop-blur-lg text-theme-primary placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 dark:focus:shadow-[inset_0_0_20px_rgba(120,40,200,0.2)] focus:shadow-lg focus:shadow-purple-500/10 transition-all duration-300`}
                       placeholder="Your Name"
                     />
                     {/* Animated corner accent */}
@@ -276,8 +320,10 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       className={`w-full px-4 py-3 rounded-xl border-2 ${
-                        errors.email ? "border-red-500" : "border-theme-primary"
-                      } bg-theme-tertiary text-theme-primary focus:outline-none focus:border-accent-primary focus:shadow-lg focus:shadow-accent-primary/20 transition-all duration-300`}
+                        errors.email
+                          ? "border-red-500"
+                          : "border-slate-200 dark:border-white/10"
+                      } bg-slate-50 dark:bg-white/5 backdrop-blur-lg text-theme-primary placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 dark:focus:shadow-[inset_0_0_20px_rgba(120,40,200,0.2)] focus:shadow-lg focus:shadow-purple-500/10 transition-all duration-300`}
                       placeholder="your.email@example.com"
                     />
                     <motion.div
@@ -317,8 +363,10 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     className={`w-full px-4 py-3 rounded-xl border-2 ${
-                      errors.subject ? "border-red-500" : "border-theme-primary"
-                    } bg-theme-tertiary text-theme-primary focus:outline-none focus:border-accent-primary focus:shadow-lg focus:shadow-accent-primary/20 transition-all duration-300`}
+                      errors.subject
+                        ? "border-red-500"
+                        : "border-slate-200 dark:border-white/10"
+                    } bg-slate-50 dark:bg-white/5 backdrop-blur-lg text-theme-primary placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 dark:focus:shadow-[inset_0_0_20px_rgba(120,40,200,0.2)] focus:shadow-lg focus:shadow-purple-500/10 transition-all duration-300`}
                     placeholder="What's this about?"
                   />
                   <motion.div
@@ -357,8 +405,10 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     className={`w-full px-4 py-3 rounded-xl border-2 ${
-                      errors.message ? "border-red-500" : "border-theme-primary"
-                    } bg-theme-tertiary text-theme-primary focus:outline-none focus:border-accent-primary focus:shadow-lg focus:shadow-accent-primary/20 resize-none transition-all duration-300`}
+                      errors.message
+                        ? "border-red-500"
+                        : "border-slate-200 dark:border-white/10"
+                    } bg-slate-50 dark:bg-white/5 backdrop-blur-lg text-theme-primary placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 dark:focus:shadow-[inset_0_0_20px_rgba(120,40,200,0.2)] focus:shadow-lg focus:shadow-purple-500/10 resize-none transition-all duration-300`}
                     placeholder="Your message here..."
                   ></textarea>
                   <motion.div
@@ -392,15 +442,21 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(167, 139, 250, 0.6)' }}
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: "0 0 30px rgba(168, 85, 247, 0.6)",
+                }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full px-8 py-4 bg-gradient-to-r from-accent-primary via-accent-hover to-cyan-500 hover:from-accent-hover hover:via-cyan-500 hover:to-accent-primary disabled:opacity-50 text-white rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer relative overflow-hidden group"
+                className="w-full px-8 py-4 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 hover:from-pink-500 hover:via-purple-500 hover:to-pink-500 disabled:opacity-50 text-white rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer relative overflow-hidden group"
+                style={{
+                  backdropFilter: "blur(10px)",
+                }}
               >
                 {/* Animated background gradient */}
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                   animate={{
-                    x: ['-100%', '200%'],
+                    x: ["-100%", "200%"],
                   }}
                   transition={{
                     duration: 2,
@@ -408,14 +464,14 @@ const Contact = () => {
                     repeatDelay: 1,
                   }}
                 />
-                
+
                 {/* Geometric corner accents */}
                 <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white/50 rounded-tl-xl" />
                 <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white/50 rounded-tr-xl" />
                 <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white/50 rounded-bl-xl" />
                 <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white/50 rounded-br-xl" />
 
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="relative z-20 flex items-center gap-2">
                   {isSubmitting ? (
                     <>
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -460,7 +516,7 @@ const Contact = () => {
                 repeat: Infinity,
               }}
             />
-            
+
             <div className="flex flex-wrap justify-center gap-8">
               {socialLinks.map((link, index) => {
                 const Icon = link.icon;
@@ -484,11 +540,12 @@ const Contact = () => {
                         <motion.div
                           className="absolute inset-0 rounded-full blur-xl"
                           style={{
-                            background: index === 0 
-                              ? 'rgba(167, 139, 250, 0.3)' 
-                              : index === 1 
-                              ? 'rgba(6, 182, 212, 0.3)' 
-                              : 'rgba(167, 139, 250, 0.3)',
+                            background:
+                              index === 0
+                                ? "rgba(167, 139, 250, 0.3)"
+                                : index === 1
+                                ? "rgba(6, 182, 212, 0.3)"
+                                : "rgba(167, 139, 250, 0.3)",
                           }}
                           animate={{
                             scale: [1, 1.3, 1],
@@ -500,11 +557,11 @@ const Contact = () => {
                             delay: index * 0.3,
                           }}
                         />
-                        
+
                         <motion.div
                           className="relative w-12 h-12 rounded-full flex items-center justify-center border-2 border-theme-primary bg-theme-tertiary group-hover:border-accent-primary transition-colors"
                           whileHover={{
-                            boxShadow: '0 0 20px rgba(167, 139, 250, 0.6)',
+                            boxShadow: "0 0 20px rgba(167, 139, 250, 0.6)",
                           }}
                         >
                           <Icon className="w-6 h-6 text-theme-secondary group-hover:text-accent-primary transition-colors" />
@@ -521,7 +578,7 @@ const Contact = () => {
                             rotate: {
                               duration: 3,
                               repeat: Infinity,
-                              ease: 'linear',
+                              ease: "linear",
                             },
                             scale: {
                               duration: 2,
@@ -542,8 +599,8 @@ const Contact = () => {
                         key={i}
                         className="absolute w-1 h-1 bg-accent-primary rounded-full"
                         style={{
-                          top: '50%',
-                          left: '50%',
+                          top: "50%",
+                          left: "50%",
                         }}
                         initial={{ scale: 0, opacity: 0 }}
                         whileHover={{

@@ -13,9 +13,10 @@ export default defineConfig({
       output: {
         // Manual chunk splitting for better caching
         manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
+          "react-vendor": ["react", "react-dom"],
           "query-vendor": ["@tanstack/react-query"],
           "motion-vendor": ["framer-motion"],
+          "analytics-vendor": ["@vercel/analytics", "@vercel/speed-insights"],
         },
       },
     },
@@ -24,7 +25,6 @@ export default defineConfig({
   },
   // Optimize dependencies
   optimizeDeps: {
-    include: ["react", "react-dom", "react-router-dom"],
+    include: ["react", "react-dom", "framer-motion", "@tanstack/react-query"],
   },
 });
-

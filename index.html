@@ -2,14 +2,204 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal portfolio website showcasing projects, skills, and achievements" />
-    <title>Personal Portfolio</title>
+
+    <!-- Primary Meta Tags -->
+    <title>Abdelrahman Elsmeay | Full Stack Developer Portfolio</title>
+    <meta
+      name="title"
+      content="Abdelrahman Elsmeay | Full Stack Developer Portfolio"
+    />
+    <meta
+      name="description"
+      content="Full Stack Developer specializing in React, TypeScript, Node.js, and modern web technologies. Building scalable digital experiences with a focus on performance and user experience."
+    />
+    <meta
+      name="keywords"
+      content="Full Stack Developer, React Developer, TypeScript, Node.js, Web Development, Frontend Developer, Backend Developer, Portfolio, Software Engineer"
+    />
+    <meta name="author" content="Abdelrahman Elsmeay" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abdelrahman-elsmeay.dev/" />
+    <meta
+      property="og:title"
+      content="Abdelrahman Elsmeay | Full Stack Developer Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Full Stack Developer specializing in React, TypeScript, Node.js, and modern web technologies. Building scalable digital experiences."
+    />
+    <meta property="og:image" content="/logo.svg" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Abdelrahman Elsmeay Portfolio" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://abdelrahman-elsmeay.dev/" />
+    <meta
+      property="twitter:title"
+      content="Abdelrahman Elsmeay | Full Stack Developer Portfolio"
+    />
+    <meta
+      property="twitter:description"
+      content="Full Stack Developer specializing in React, TypeScript, Node.js, and modern web technologies."
+    />
+    <meta property="twitter:image" content="/logo.svg" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/logo.svg" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://abdelrahman-elsmeay.dev/" />
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Google Analytics 4 -->
+    <!-- 
+      To enable Google Analytics:
+      1. Create a GA4 property at https://analytics.google.com
+      2. Get your Measurement ID (format: G-XXXXXXXXXX)
+      3. Set the VITE_GA_MEASUREMENT_ID environment variable
+      4. Uncomment the scripts below
+    -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "YOUR_GA_ID");
+    </script>
+    -->
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdelrahman Elsmeay",
+        "jobTitle": "Full Stack Developer",
+        "description": "Full Stack Developer specializing in React, TypeScript, Node.js, and modern web technologies. Building scalable digital experiences.",
+        "url": "https://abdelrahman-elsmeay.dev/",
+        "image": "/logo.svg",
+        "sameAs": [
+          "https://github.com/AbdalrahmanAmr",
+          "https://linkedin.com/in/abdelrahman-elsmeay"
+        ],
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "Next.js",
+          "PostgreSQL",
+          "MongoDB",
+          "Tailwind CSS",
+          "Git",
+          "Docker",
+          "AWS"
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Full Stack Developer",
+          "occupationLocation": {
+            "@type": "Country",
+            "name": "Egypt"
+          },
+          "skills": "React, TypeScript, Node.js, PostgreSQL, MongoDB, Next.js"
+        }
+      }
+    </script>
+
+    <!-- Portfolio/Creative Work Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Abdelrahman Elsmeay Portfolio",
+        "url": "https://abdelrahman-elsmeay.dev/",
+        "description": "Portfolio website showcasing Full Stack Development projects and skills",
+        "author": {
+          "@type": "Person",
+          "name": "Abdelrahman Elsmeay"
+        }
+      }
+    </script>
+
+    <!-- Project/CreativeWork Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Featured Projects",
+        "description": "A collection of web development projects by Abdelrahman Elsmeay",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "ClassyAds - Modern Classified Platform",
+              "description": "A comprehensive classified ads marketplace featuring advanced search, category filtering, and user authentication.",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web Browser",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "E-Commerce Store",
+              "description": "Full-featured e-commerce platform with multi-language support, dark mode, shopping cart, and wishlist functionality.",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web Browser"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Wardity - Flower & Gift Delivery",
+              "description": "Elegant e-commerce platform for flower and gift delivery with occasion-based browsing and same-day delivery.",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web Browser"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Overclocked - Tech Store",
+              "description": "Modern tech and accessories e-commerce platform with advanced search and multi-language support.",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web Browser"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

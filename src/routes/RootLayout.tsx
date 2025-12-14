@@ -1,7 +1,16 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  type ReactNode,
+  lazy,
+  Suspense,
+} from "react";
 import Navbar from "../components/Navbar";
-import CursorBackground from "../components/CursorBackground";
-import ParticlesBackground from "../components/ParticlesBackground";
+import ParticleErrorBoundary from "../components/ParticleErrorBoundary";
+
+// Lazy load StarBackground for better initial load performance
+const StarBackground = lazy(() => import("../components/StarBackground"));
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -65,10 +74,27 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
   return (
     <div className="min-h-screen bg-theme-primary relative transition-colors duration-300">
-      <ParticlesBackground />
-      <CursorBackground />
+      {/* Skip Links for Keyboard Navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent-primary focus:text-white focus:font-medium focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        Skip to main content
+      </a>
+      <a
+        href="#contact"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-48 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent-primary focus:text-white focus:font-medium focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+      >
+        Skip to contact
+      </a>
+
+      <ParticleErrorBoundary>
+        <Suspense fallback={null}>
+          <StarBackground darkMode={darkMode} />
+        </Suspense>
+      </ParticleErrorBoundary>
       <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
-      <main className="relative z-[10]">
+      <main id="main-content" className="relative z-10" role="main">
         {children}
       </main>
     </div>

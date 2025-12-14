@@ -1,25 +1,28 @@
-import { motion } from 'framer-motion'
-import { HeartIcon } from '@heroicons/react/24/solid'
+import { motion } from "framer-motion";
+import { HeartIcon } from "@heroicons/react/24/solid";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
+    const element = document.getElementById(sectionId);
     if (element) {
-      const offset = 80
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - offset
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth',
-      })
+        behavior: "smooth",
+      });
     }
-  }
+  };
 
   return (
-    <footer className="bg-theme-tertiary border-t-2 border-theme-primary py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <footer
+      className="border-t-2 border-theme-primary py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      style={{ background: "transparent" }}
+    >
       {/* Geometric decorative elements */}
       <div className="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-accent-primary/10" />
       <div className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-cyan-500/10" />
@@ -42,7 +45,7 @@ const Footer = () => {
           transition={{
             duration: 3 + i * 0.5,
             repeat: Infinity,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
         />
       ))}
@@ -69,7 +72,7 @@ const Footer = () => {
               Quick Links
             </h4>
             <ul className="space-y-2">
-              {['hero', 'about', 'skills', 'projects', 'contact'].map(
+              {["hero", "about", "skills", "projects", "contact"].map(
                 (section) => (
                   <li key={section}>
                     <motion.button
@@ -77,7 +80,7 @@ const Footer = () => {
                       whileHover={{ x: 5 }}
                       className="text-theme-secondary hover:text-accent-primary transition-colors duration-300 capitalize cursor-pointer text-left"
                     >
-                      {section === 'hero' ? 'Home' : section}
+                      {section === "hero" ? "Home" : section}
                     </motion.button>
                   </li>
                 )
@@ -119,7 +122,7 @@ const Footer = () => {
             <span>Copyright © {currentYear}</span>
             <span className="hidden md:inline">•</span>
             <span className="flex items-center gap-1">
-              Made with{' '}
+              Made with{" "}
               <motion.div
                 animate={{
                   scale: [1, 1.2, 1],
@@ -127,26 +130,25 @@ const Footer = () => {
                 transition={{
                   duration: 1,
                   repeat: Infinity,
-                  ease: 'easeInOut',
+                  ease: "easeInOut",
                 }}
               >
                 <HeartIcon className="w-4 h-4 text-accent-primary" />
-              </motion.div>{' '}
+              </motion.div>{" "}
               by Developer
             </span>
           </p>
 
           <motion.p
             className="text-theme-tertiary text-xs"
-            whileHover={{ scale: 1.05, color: 'rgba(167, 139, 250, 0.8)' }}
+            whileHover={{ scale: 1.05, color: "rgba(167, 139, 250, 0.8)" }}
           >
             All rights reserved
           </motion.p>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
-
+export default Footer;

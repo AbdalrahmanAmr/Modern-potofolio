@@ -19,8 +19,35 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-theme-tertiary border-t border-theme-primary py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
+    <footer className="bg-theme-tertiary border-t-2 border-theme-primary py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Geometric decorative elements */}
+      <div className="absolute top-0 left-0 w-32 h-32 border-t-2 border-l-2 border-accent-primary/10" />
+      <div className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-cyan-500/10" />
+      <div className="absolute bottom-0 left-0 w-32 h-32 border-b-2 border-l-2 border-cyan-500/10" />
+      <div className="absolute bottom-0 right-0 w-32 h-32 border-b-2 border-r-2 border-accent-primary/10" />
+
+      {/* Floating geometric shapes */}
+      {[...Array(6)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-2 h-2 bg-accent-primary rounded-full opacity-20"
+          style={{
+            top: `${20 + i * 15}%`,
+            left: `${10 + i * 15}%`,
+          }}
+          animate={{
+            y: [-10, 10, -10],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 3 + i * 0.5,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand Section */}
           <div className="space-y-4">
@@ -70,8 +97,21 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-theme-primary mb-8"></div>
+        {/* Divider with geometric accent */}
+        <div className="relative mb-8">
+          <div className="border-t border-theme-primary"></div>
+          <motion.div
+            className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-accent-primary to-transparent"
+            animate={{
+              scaleX: [1, 1.5, 1],
+              opacity: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+            }}
+          />
+        </div>
 
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -79,14 +119,29 @@ const Footer = () => {
             <span>Copyright © {currentYear}</span>
             <span className="hidden md:inline">•</span>
             <span className="flex items-center gap-1">
-              Made with <HeartIcon className="w-4 h-4 text-accent-primary" /> by
-              Developer
+              Made with{' '}
+              <motion.div
+                animate={{
+                  scale: [1, 1.2, 1],
+                }}
+                transition={{
+                  duration: 1,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <HeartIcon className="w-4 h-4 text-accent-primary" />
+              </motion.div>{' '}
+              by Developer
             </span>
           </p>
 
-          <p className="text-theme-tertiary text-xs">
+          <motion.p
+            className="text-theme-tertiary text-xs"
+            whileHover={{ scale: 1.05, color: 'rgba(167, 139, 250, 0.8)' }}
+          >
             All rights reserved
-          </p>
+          </motion.p>
         </div>
       </div>
     </footer>

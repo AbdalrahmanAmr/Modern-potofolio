@@ -32,4 +32,9 @@ build/
 # Cursor IDE files
 .cursor/
 
-#
+# Summary files`
+.hero_redesign_summary.md
+.viewing_guide.md
+.geometric_background.md
+.geometric_visualization.md
+.geometric_redesign_summary.md

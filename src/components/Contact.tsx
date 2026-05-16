@@ -53,22 +53,30 @@ const Contact = () => {
 
     if (!formData.name.trim()) {
       newErrors.name = "Name is required";
+    } else if (formData.name.trim().length > 100) {
+      newErrors.name = "Name must be less than 100 characters";
     }
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Invalid email format";
+    } else if (formData.email.trim().length > 100) {
+      newErrors.email = "Email must be less than 100 characters";
     }
 
     if (!formData.subject.trim()) {
       newErrors.subject = "Subject is required";
+    } else if (formData.subject.trim().length > 200) {
+      newErrors.subject = "Subject must be less than 200 characters";
     }
 
     if (!formData.message.trim()) {
       newErrors.message = "Message is required";
     } else if (formData.message.trim().length < 10) {
       newErrors.message = "Message must be at least 10 characters";
+    } else if (formData.message.trim().length > 1000) {
+      newErrors.message = "Message must be less than 1000 characters";
     }
 
     setErrors(newErrors);

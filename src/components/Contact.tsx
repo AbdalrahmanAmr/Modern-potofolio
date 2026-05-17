@@ -268,7 +268,7 @@ const Contact = () => {
                     htmlFor="name"
                     className="block text-sm font-medium text-theme-primary mb-2"
                   >
-                    Name
+                    Name <span className="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -277,6 +277,9 @@ const Contact = () => {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
+                      required
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                       className={`w-full px-4 py-3 rounded-xl border-2 ${
                         errors.name
                           ? "border-red-500"
@@ -297,7 +300,7 @@ const Contact = () => {
                     />
                   </div>
                   {errors.name && (
-                    <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+                    <p id="name-error" className="mt-1 text-sm text-red-500">{errors.name}</p>
                   )}
                 </motion.div>
 
@@ -310,7 +313,7 @@ const Contact = () => {
                     htmlFor="email"
                     className="block text-sm font-medium text-theme-primary mb-2"
                   >
-                    Email
+                    Email <span className="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -319,6 +322,9 @@ const Contact = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
+                      required
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
                       className={`w-full px-4 py-3 rounded-xl border-2 ${
                         errors.email
                           ? "border-red-500"
@@ -339,7 +345,7 @@ const Contact = () => {
                     />
                   </div>
                   {errors.email && (
-                    <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                    <p id="email-error" className="mt-1 text-sm text-red-500">{errors.email}</p>
                   )}
                 </motion.div>
               </div>
@@ -353,7 +359,7 @@ const Contact = () => {
                   htmlFor="subject"
                   className="block text-sm font-medium text-theme-primary mb-2"
                 >
-                  Subject
+                  Subject <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -362,6 +368,9 @@ const Contact = () => {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
+                    required
+                    aria-invalid={!!errors.subject}
+                    aria-describedby={errors.subject ? "subject-error" : undefined}
                     className={`w-full px-4 py-3 rounded-xl border-2 ${
                       errors.subject
                         ? "border-red-500"
@@ -382,7 +391,7 @@ const Contact = () => {
                   />
                 </div>
                 {errors.subject && (
-                  <p className="mt-1 text-sm text-red-500">{errors.subject}</p>
+                  <p id="subject-error" className="mt-1 text-sm text-red-500">{errors.subject}</p>
                 )}
               </motion.div>
 
@@ -395,7 +404,7 @@ const Contact = () => {
                   htmlFor="message"
                   className="block text-sm font-medium text-theme-primary mb-2"
                 >
-                  Message
+                  Message <span className="text-red-500" aria-hidden="true">*</span>
                 </label>
                 <div className="relative">
                   <textarea
@@ -404,6 +413,9 @@ const Contact = () => {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
+                    required
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                     className={`w-full px-4 py-3 rounded-xl border-2 ${
                       errors.message
                         ? "border-red-500"
@@ -435,7 +447,7 @@ const Contact = () => {
                   />
                 </div>
                 {errors.message && (
-                  <p className="mt-1 text-sm text-red-500">{errors.message}</p>
+                  <p id="message-error" className="mt-1 text-sm text-red-500">{errors.message}</p>
                 )}
               </motion.div>
 
